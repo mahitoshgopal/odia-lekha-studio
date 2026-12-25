@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Odia Lekha Studio"
+abstract: "A free, offline-capable studio for display typography, short-form posts, animated text and book layout in the Odia script."
+type: software
+authors:
+  - family-names: Gopal
+    given-names: Mahitosh
+    orcid: "https://orcid.org/0009-0006-5879-2014"
+version: 1.0.0
+date-released: 2026-12-25
+license: MIT
+repository-code: "https://github.com/mahitoshgopal/odia-lekha-studio"
+url: "https://mahitoshgopal.github.io/odia-lekha-studio/"
+keywords:
+  - Odia
+  - Oriya script
+  - typography
+  - Unicode
+  - digital humanities
+  - Odisha
