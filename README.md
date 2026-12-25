@@ -2,7 +2,7 @@
 
 A free studio for stylish Odia (ଓଡ଼ିଆ) writing: posts, reels and whole books. By **Mahitosh Gopal** ([ORCID 0009-0006-5879-2014](https://orcid.org/0009-0006-5879-2014)).
 
-![Odia Lekha Studio](screenshots/cover.png)
+![The poem ଲାବଣ୍ୟବତୀ by Mahitosh Gopal in Odia Lekha Studio](screenshots/cover.png)
 
 ## Use it
 
@@ -19,6 +19,10 @@ A free studio for stylish Odia (ଓଡ଼ିଆ) writing: posts, reels and whole
 - Animated MP4 videos for reels
 - Book maker: 12 templates, cover, contents, chapters, back cover and PDF
 
+![Cover and poem page of ଲାବଣ୍ୟବତୀ, made with the book maker](screenshots/poem-book.png)
+
+![Book templates in Odia Lekha Studio](screenshots/book.png)
+
 Your writing stays in your own browser. Nothing is uploaded. Use **Download backup** to keep a copy.
 
 ## Fonts
@@ -33,6 +37,7 @@ Use the "Cite this repository" button on GitHub, or see [CITATION.cff](CITATION.
 
 - Code, ornaments and backdrops: [MIT](LICENSE), © 2026 Mahitosh Gopal
 - Open fonts: [SIL Open Font License 1.1](OFL.txt)
+- Poem in the pictures, ଲାବଣ୍ୟବତୀ: © 2026 Mahitosh Gopal, all rights reserved. It is not covered by the MIT licence
 - Lincon: © 2026 Mahitosh Gopal, all rights reserved. Free to use inside the studio
 - CFT calligraphy fonts: by [Criist Fun Tech](https://www.youtube.com/watch?v=Zx3coWCiCPc), included with their permission. All rights stay with them
 - Lajei Lata / Bahi Khata: included with the permission of its owner, who prefers not to be named. All rights stay with the owner
