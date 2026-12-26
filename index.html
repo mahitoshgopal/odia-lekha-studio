@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>Odia lekha studio</title>
 <meta name="author" content="Mahitosh Gopal">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <style>
 :root{color-scheme:light dark;--stage:light-dark(#f6b80f,#4a3300);--bg:light-dark(#fff,#1a130a);--ink:light-dark(#24110f,#fff3dc);--soft:light-dark(#6b524c,#cbb594);--line:light-dark(#e6dcd6,#43341f);--red:light-dark(#c30f2e,#ff5c6c);--on:light-dark(#fff,#26060b);--tint:light-dark(#fdeef0,#3a1a18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -48,7 +48,8 @@ h1{font-size:26px;line-height:1.05;font-weight:800;flex:1 1 180px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;background:var(--bg);border-radius:14px;padding:10px;box-shadow:0 6px 20px #3b250044}
 .bar b{font-size:24px;font-weight:400;line-height:1.7;max-width:150px;overflow:hidden;white-space:nowrap}.bar input[type=color]{width:52px;flex:none}.bar select{max-width:150px}
 .by{text-align:center;font-weight:600;font-size:16px}.by span{color:var(--red);font-family:system-ui,sans-serif}.slim{display:none}
-@media(max-width:640px){.wide{display:none}.slim{display:block}#dock{min-height:0;position:static}#dock .bar{position:fixed;top:auto;left:8px;right:8px;bottom:8px;z-index:9}main{display:block;height:auto}#stage{position:sticky;top:0;z-index:3;height:46vh;height:46dvh;padding:10px 16px;gap:6px}h1{font-size:20px;flex-basis:120px}#msg:empty{display:none}#nav:not(.many){display:none}#stage button{padding:0 11px}}
+@media(max-width:640px){.wide{display:none}.slim{display:block}#dock{min-height:44px;position:static}#nav.many~#dock{min-height:0;margin-top:-6px}#nav.many~#dock #hint{display:none}#msg{position:absolute;left:12px;right:12px;bottom:8px;width:fit-content;max-width:calc(100% - 24px);margin:auto;padding:7px 16px 3px;border-radius:14px;background:var(--ink);color:var(--bg);z-index:8;pointer-events:none}#dock .bar{position:fixed;top:auto;left:8px;right:8px;bottom:8px;z-index:9}main{display:block;height:auto}#stage{position:sticky;top:0;z-index:3;height:var(--h,46vh);margin-bottom:calc(var(--H,46vh) - var(--h,46vh));padding:10px 16px;gap:6px}html{scroll-padding-top:calc(var(--h,46vh) + 10px)}#side{padding-bottom:110px}.typing #stage header,.typing #dock,.typing #nav{display:none!important}h1{font-size:20px;flex-basis:120px}#msg:empty{display:none}#nav:not(.many){display:none}#stage button{padding:0 11px}}
+@media(max-height:520px) and (min-width:641px){.wide,#stage h1{display:none}#stage{padding:8px 12px;gap:6px;position:relative}#stage header{justify-content:center}#dock{min-height:44px}#nav:not(.many){display:none}#msg{position:absolute;left:12px;right:12px;bottom:8px;width:fit-content;margin:auto;padding:7px 16px 3px;border-radius:14px;background:var(--ink);color:var(--bg);z-index:8;pointer-events:none}#msg:empty{display:none}}
 </style>
 <main>
 <section id="stage" aria-label="Your page">
@@ -71,7 +72,7 @@ label.sw{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer
 label.sw input{width:22px;height:22px;accent-color:var(--red);flex:none}
 small{font-size:14px;color:var(--soft);display:block}
 #alt button{font-size:20px}
-#keys{display:flex;flex-wrap:wrap;gap:5px;padding-top:10px}#keys button{min-width:44px;padding:0 6px;font-size:21px}
+#kbd{border:1px solid var(--line);border-radius:10px;padding:0 12px}#kbd[open]{padding-bottom:12px}#keys{display:flex;flex-wrap:wrap;gap:5px;padding-top:10px}#keys button{min-width:44px;padding:0 6px;font-size:21px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";width:1.3em;font-size:22px;color:var(--red)}details[open]>summary::before{content:"–"}
 </style>
 <div id="side">
@@ -80,11 +81,12 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <label class="sw"><input type="checkbox" id="roman"><span>Type in English letters<small>namaskar + space becomes ନମସ୍କାର</small></span></label>
 <div class="row" id="alt" aria-label="Other spellings"></div>
 <div class="row"><button id="copy">Copy text</button><button id="undo" disabled>Undo</button><button id="clear">Clear</button></div>
+<label class="sl"><span>Letter size</span><input type="range" id="fs" min="0.3" max="1.6" step="0.02"></label>
+<details id="kbd"><summary>Odia keyboard</summary><div id="keys"></div></details>
 <div id="shelf" hidden><style>#list{display:grid;gap:8px;margin-top:10px}#list>div{display:flex;gap:8px}#list button:first-child{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#ask{border:2px solid var(--red);border-radius:12px;padding:12px;margin-top:10px;display:grid;gap:10px}</style>
 <div class="row"><button class="go" id="keep">Save to My writings</button><button id="fresh">New writing</button></div>
 <div id="ask" hidden><span>Your current writing is not saved.</span><div class="row"><button class="go" id="ask1">Save it first</button><button id="ask2">Continue without saving</button><button id="ask3">Cancel</button></div></div>
 <h3 style="margin-top:14px">My writings</h3><div id="list"></div><small id="none">Loading</small><div class="row" style="margin-top:10px"><button id="bout" hidden>Download backup</button><button id="bin">Restore backup</button><input type="file" id="bfile" accept=".json" hidden></div></div>
-<details><summary>Odia keyboard</summary><div id="keys"></div></details>
 </section>
 <style>
 .fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -150,13 +152,13 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
 </section>
 <section><h2>Adjust</h2>
 <div class="seg" id="align"><button data-v="left">Left</button><button data-v="center">Centre</button><button data-v="right">Right</button><button data-v="justify">Justify</button></div>
-<label class="sl"><span>Letter size</span><input type="range" id="fs" min="0.3" max="1.6" step="0.02"></label>
 <label class="sl"><span>First line size</span><input type="range" id="hs" min="1" max="2.4" step="0.05"></label>
 <label class="sl"><span>Line gap</span><input type="range" id="lh" min="1.1" max="2.4" step="0.05"></label>
 <div><button id="mid">Move text back to centre</button></div>
 <label class="sw"><input type="checkbox" id="cred"><span>Credit line<small>Made with Odia Lekha Studio by Mahitosh Gopal</small></span></label>
 <label class="sl"><span>Your name</span><input type="text" id="sig" placeholder="@name, shown at the bottom" autocomplete="off"></label>
 </section>
+<p class="by" id="getapp"><a href="https://mahitoshgopal.github.io/odia-lekha-studio/Odia-Lekha.apk" style="color:var(--red)">Get the Android app</a></p>
 <p class="by slim">Made with <span role="img" aria-label="love">♥</span> by Mahitosh Gopal</p>
 </div>
 </main>
@@ -402,7 +404,7 @@ LOOK.forEach((l,i)=>{const b=document.createElement('button'),c=document.createE
   document.fonts.load('400 90px "OL Baloo Bhaina"','ଓ').then(()=>{x.textAlign='center';x.lineJoin='round';const L=[{s:'ଓ',x:85,b:118,p:90,f:font('Baloo Bhaina')}];if(l[5]==='hollow'){x.font=css(L[0].f,77);x.strokeStyle=l[3];x.lineWidth=4;x.strokeText('ଓ',85,118);x.fillStyle=l[2];x.fillText('ଓ',85,118)}else lettering(x,L,l[5],l.slice(2,5),[40,130])},()=>{})});
 for(const k of['target','size','align'])$(k).onclick=e=>{const v=e.target.dataset.v;if(v){if(k==='size'&&S.size==='book'&&v!=='book'&&/left|justify/.test(S.align))S.align='center';S[k]=v;if(k==='size'){page=0;if(v==='book'&&S.look!==11){S.look=11;const l=LOOK[11];S.bg=l[1];S.c=l.slice(2,5);S.fx=l[5];S.align='left'}sel=pick=-1;blk=''}sync()}};
 [0,1,2].forEach(i=>$('c'+i).oninput=e=>{S.c[i]=e.target.value;S.look=-1;sync()});
-for(const k of['fs','hs','lh'])$(k).oninput=e=>{S[k]=+e.target.value;later()};
+for(const k of['fs','hs','lh'])$(k).oninput=e=>{const n=pages.length;S[k]=+e.target.value;later();if(S.size!=='book')requestAnimationFrame(()=>{if(n<2&&pages.length>1)say('Too big for one picture. The rest is on slide 2.')})};
 $('sig').oninput=e=>{S.sig=e.target.value;later()};
 $('prev').onclick=()=>{page--;later()};$('next').onclick=()=>{page++;later()};
 
@@ -413,7 +415,7 @@ let lastPush=0;
 function setText(v){if(Date.now()-lastPush>700||Math.abs(v.length-S.text.length)>2){push();lastPush=Date.now()}S.W=remap(S.text,v);S.text=v;sync()}
 function put(s,a=$('txt').selectionStart,b=$('txt').selectionEnd){const t=$('txt');t.setRangeText(s,a,b,'end');setText(t.value)}
 $('undo').onclick=()=>{let h;const now=JSON.stringify(snap());while(hist.length&&JSON.stringify(h=hist.pop())===now)h=null;if(h){endLive();Object.assign(S,h);sel=pick=-1;blk='';$('undo').disabled=!hist.length;$('alt').replaceChildren();sync()}};
-$('clear').onclick=()=>{push();S.text='';S.W={};sel=-1;sync();$('txt').focus()};
+$('clear').onclick=()=>{push();S.text='';S.W={};sel=-1;sync();$('txt').focus({preventScroll:true})};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(S.text);say('Odia text copied')}catch(e){$('txt').select();say('Press Ctrl+C or Cmd+C to copy')}};
 const C={ksha:'କ୍ଷ',ksh:'କ୍ଷ',kh:'ଖ',k:'କ',q:'କ',gh:'ଘ',gy:'ଜ୍ଞ',g:'ଗ',chh:'ଛ',ch:'ଚ',c:'ଚ',jh:'ଝ',j:'ଜ',z:'ଜ',Th:'ଠ',T:'ଟ',Dh:'ଢ',D:'ଡ',N:'ଣ',th:'ଥ',t:'ତ',dh:'ଧ',d:'ଦ',n:'ନ',ph:'ଫ',p:'ପ',f:'ଫ',bh:'ଭ',b:'ବ',v:'ଭ',w:'ୱ',m:'ମ',y:'ୟ',Rh:'ଢ଼',R:'ଡ଼',r:'ର',L:'ଳ',l:'ଲ',Sh:'ଷ',sh:'ଶ',s:'ସ',h:'ହ',x:'କ୍ଷ'};
 const V={aa:['ଆ','ା'],ai:['ଐ','ୈ'],au:['ଔ','ୌ'],ou:['ଔ','ୌ'],ee:['ଈ','ୀ'],ii:['ଈ','ୀ'],oo:['ଊ','ୂ'],uu:['ଊ','ୂ'],A:['ଆ','ା'],I:['ଈ','ୀ'],U:['ଊ','ୂ'],a:['ଅ',''],i:['ଇ','ି'],u:['ଉ','ୁ'],e:['ଏ','େ'],o:['ଓ','ୋ']};
@@ -439,10 +441,10 @@ $('txt').oninput=e=>{const t=$('txt');
     if(m){const o=odia(m[1]),a=p-m[0].length,d=m[2]==='.'?' ।':m[2];t.setRangeText(o+d,a,p,'end');alts(m[1],a,o)}}
   setText(t.value)};
 $('txt').addEventListener('paste',e=>{if(!S.roman)return;const s=e.clipboardData?.getData('text/plain');if(s&&/[A-Za-z]/.test(s)){e.preventDefault();put(DG(s.replace(/[A-Za-z]+/g,odia)))}});
-function alts(w,at,cur){$('alt').replaceChildren(...options(w).filter(o=>o!==cur).map(o=>{const b=document.createElement('button');b.textContent=o;b.title='Use this spelling';b.onclick=()=>{if($('txt').value.slice(at,at+cur.length)===cur){put(o,at,at+cur.length);cur=o}$('txt').focus()};return b}))}
-$('roman').onchange=e=>{S.roman=e.target.checked;$('alt').replaceChildren();sync();$('txt').focus()};
+function alts(w,at,cur){$('alt').replaceChildren(...options(w).filter(o=>o!==cur).map(o=>{const b=document.createElement('button');b.textContent=o;b.title='Use this spelling';b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if($('txt').value.slice(at,at+cur.length)===cur){put(o,at,at+cur.length);cur=o}$('txt').focus({preventScroll:true})};return b}))}
+$('roman').onchange=e=>{S.roman=e.target.checked;$('alt').replaceChildren();sync();$('txt').focus({preventScroll:true})};
 ['ଅଆଇଈଉଊଋଏଐଓଔ','କଖଗଘଙଚଛଜଝଞଟଠଡଢଣତଥଦଧନପଫବଭମଯରଲଳଶଷସହୟୱ'].forEach(r=>[...r].forEach(key));['ଡ଼','ଢ଼','କ୍ଷ','ଜ୍ଞ',...'ାିୀୁୂୃେୈୋୌଂଃଁ୍',...'୦୧୨୩୪୫୬୭୮୯।'].forEach(key);
-function key(k){const b=document.createElement('button');b.textContent=/^[\u0b01-\u0b03\u0b3e-\u0b4d]$/.test(k)?'\u25cc'+k:k;b.setAttribute('aria-label',k);b.onclick=()=>{put(k)};$('keys').append(b)}
+function key(k){const b=document.createElement('button');b.textContent=/^[\u0b01-\u0b03\u0b3e-\u0b4d]$/.test(k)?'\u25cc'+k:k;b.setAttribute('aria-label',k);b.onmousedown=e=>e.preventDefault();b.onclick=()=>{put(k)};$('keys').append(b)}
 
 /* ---------- one word at a time ---------- */
 function remap(a,b){if(!Object.keys(S.W).length)return{};const x=words(a),y=words(b);let i=0,j=0;while(i<x.length&&i<y.length&&x[i]===y[i])i++;while(j<x.length-i&&j<y.length-i&&x[x.length-1-j]===y[y.length-1-j])j++;
@@ -478,11 +480,12 @@ $('cv').onpointermove=e=>{if(!drag)return;const[x,y]=spot(e),[W,H]=dims();if(dra
 $('cv').onpointerup=$('cv').onpointercancel=e=>{const d=drag;drag=null;$('cv').classList.remove('drag');if(!d)return;if(!d.moved&&!d.size&&e.type==='pointerup'){
     if(d.a>=0){pick=pick===d.a?-1:d.a;sel=-1;blk=''}else if(d.b){pick=sel=-1;if(blk===d.b.key){edit();return}blk=d.b.key}else if(d.w){pick=-1;blk='';if(sel===d.w.n){edit();return}sel=d.w.n}else{sel=pick=-1;blk=''}}sync()};
 /* typing directly on the picture */
-function edit(){endLive();push();const T=$('live'),hold=$('hold').getBoundingClientRect(),r=$('cv').getBoundingClientRect(),k=r.width/dims()[0];let f,y,get,set,multi=false;
+function place(){if(!live)return;const T=$('live'),{y,px,rows}=live,hold=$('hold').getBoundingClientRect(),r=$('cv').getBoundingClientRect(),k=r.width/dims()[0],wd=Math.min(hold.width,Math.max(260,r.width*.96));T.style.width=wd+'px';T.style.left=(hold.width-wd)/2+'px';T.style.top=Math.max(0,Math.min(hold.height-px*1.75*rows-12,r.top-hold.top+y*k-px*.9*rows))+'px'}
+function edit(){endLive();push();const T=$('live');let f,y,get,set,multi=false;
   if(blk==='imp'){say('This page is filled from your book title and writer name');return}if(blk){const b=blks.find(q=>q.key===blk),id={title:'title',sub:'sub',by:'by',ded:'ded',back:'back',toc:'tocT'}[blk];if(!b)return;f=b.f;y=b.y+b.h/2;multi=blk==='ded'||blk==='back';
     get=()=>blk==='sig'?S.sig:blk==='title'&&!S.bk.title.trim()?S.text.trim().split('\n')[0].replace(HEAD,''):S.bk[id];const key=blk;set=v=>{if(key==='sig')S.sig=v;else S.bk={...S.bk,[id]:v}}}
   else{const b=boxes.find(q=>q.n===sel);if(!b)return;const i=b.li,head=(S.text.split('\n')[i].match(HEAD)||[''])[0];f=b.f;y=b.b-b.p*.3;get=()=>S.text.split('\n')[i].slice(head.length);set=v=>{const a=S.text.split('\n');a[i]=head+v.replace(/\n/g,' ');const t=a.join('\n');S.W=remap(S.text,t);S.text=t}}
-  const px=Math.max(20,Math.min(30,30));T.value=get();T.style.font=css(f,px*f.scale);T.style.lineHeight=1.75;const wd=Math.min(hold.width,Math.max(260,r.width*.96)),rows=multi||T.value.length>34?3:1;T.rows=rows;T.style.width=wd+'px';T.style.left=(hold.width-wd)/2+'px';T.style.top=Math.max(0,Math.min(hold.height-px*1.75*rows-12,r.top-hold.top+y*k-px*.9*rows))+'px';T.hidden=false;live={set,multi,old:snap()};T.focus();T.setSelectionRange(T.value.length,T.value.length)}
+  const px=Math.max(20,Math.min(30,30));T.value=get();T.style.font=css(f,px*f.scale);T.style.lineHeight=1.75;const rows=multi||T.value.length>34?3:1;T.rows=rows;live={set,multi,old:snap(),y,px,rows};place();T.hidden=false;T.focus({preventScroll:true});T.setSelectionRange(T.value.length,T.value.length)}
 function endLive(){if(!live)return;live=null;$('live').hidden=true}
 $('live').oninput=()=>{if(live){const t=$('live');if(S.roman){const p=t.selectionStart,m=t.value.slice(0,p).match(/([A-Za-z]+)([\s.,!?;:])$/);if(m)t.setRangeText(odia(m[1])+(m[2]==='.'?' ।':m[2]),p-m[0].length,p,'end')}live.set(t.value);sync()}};
 $('live').onkeydown=e=>{if(e.key==='Enter'&&!(live?.multi&&!e.ctrlKey)&&!e.isComposing){e.preventDefault();endLive();sync()}else if(e.key==='Escape'){Object.assign(S,live?.old);endLive();sync()}};
@@ -519,7 +522,7 @@ async function keep(){if(!S.text.trim()){say('Write something first');return fal
 $('bout').onclick=()=>save('odia-lekha-backup.json',JSON.stringify({app:'odia-lekha',v:1,items:mine.map(({title,at,state})=>({title,at,state}))}));$('bin').onclick=()=>$('bfile').click();
 $('bfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=JSON.parse(await f.text());if(d.app!=='odia-lekha'||!Array.isArray(d.items))throw 0;const have=new Set(mine.map(m=>m.state));let n=0;for(const q of d.items.slice(0,500)){if(typeof q.state!=='string'||have.has(q.state))continue;JSON.parse(q.state);await col.doc('w'+Date.now().toString(36)+(n++)+Math.random().toString(36).slice(2,6)).set({title:String(q.title||'').slice(0,80),at:+q.at||Date.now(),state:q.state})}say(n?`${n} writings restored`:'Everything in this backup is already here')}catch(x){say('This is not a backup from this studio')}};
 const guard=fn=>{if(dirty()){then=fn;$('ask').hidden=false;$('ask1').focus()}else fn()};
-$('keep').onclick=keep;$('fresh').onclick=()=>guard(()=>{load({...S,text:'',W:{},doc:'',st:[],tx:0,ty:0,el:{},bk:{...S.bk,title:'',sub:'',ded:'',back:''}});$('txt').focus()});
+$('keep').onclick=keep;$('fresh').onclick=()=>guard(()=>{load({...S,text:'',W:{},doc:'',st:[],tx:0,ty:0,el:{},bk:{...S.bk,title:'',sub:'',ded:'',back:''}});$('txt').focus({preventScroll:true})});
 $('ask1').onclick=async()=>{if(await keep()){$('ask').hidden=true;then?.()}};$('ask2').onclick=()=>{$('ask').hidden=true;then?.()};$('ask3').onclick=()=>$('ask').hidden=true;
 function shelf(){if(!mine)return;$('bout').hidden=!mine.length||!dl;if(!saved&&S.doc){const m=mine.find(m=>m.id===S.doc);if(m)try{const c=clean(JSON.parse(m.state));saved=JSON.stringify({...c,doc:'',target:'',roman:''})}catch(e){}}$('none').hidden=!!mine.length;$('none').textContent='Nothing saved yet. Your poems, posts and chapters will be listed here.';
   $('list').replaceChildren(...[...mine].sort((a,b)=>b.at-a.at).map(m=>{const d=document.createElement('div'),o=document.createElement('button'),x=document.createElement('button');o.textContent=m.title;o.setAttribute('aria-pressed',m.id===S.doc);x.textContent='Delete';
@@ -626,6 +629,19 @@ $('vid').onclick=async()=>{if(busy)return;halt();busy=true;cancel=false;$('vid')
   finally{busy=false;$('vid').disabled=$('play').disabled=false;$('stop').hidden=true;side.forEach(s=>s.inert=false);$('cv').style.pointerEvents=''}};
 $('png').hidden=$('pdf').hidden=true;
 if(window.claude?.use)claude.use('downloads').then(d=>{dl=d;$('png').hidden=$('pdf').hidden=$('vid').hidden=!d;if(!d)say('To save, open this page in Claude. You can also take a screenshot.');sync()},()=>{});
+/* phone: the picture keeps its height, so the page never jumps when the keyboard or address bar opens or closes */
+const phone=matchMedia('(max-width:640px)'),field=()=>{const a=document.activeElement;return a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'&&a.type==='text')?a:null};let fw=0,fh=0,small=false;
+function fit(){const R=document.documentElement,w=R.clientWidth,h=R.clientHeight,a=field();if(!phone.matches){R.classList.remove('typing');R.style.removeProperty('--h');R.style.removeProperty('--H');fw=0;small=false;return}
+  if(w!==fw||h>fh*1.2||!a&&h<fh*.8){fw=w;fh=h}
+  const was=small;small=!!a&&h<fh*.8;const H=Math.round(fh*.46),s=small?Math.round(a.id==='live'?h*.9:Math.max(130,h*.42)):H;R.classList.toggle('typing',small);R.style.setProperty('--H',H+'px');R.style.setProperty('--h',s+'px');
+  if(small&&!was&&$('side').contains(a)){const r=a.getBoundingClientRect();if(r.top<s+8||r.bottom>h-8)scrollBy(0,r.top-s-8)}
+  if(live)requestAnimationFrame(()=>requestAnimationFrame(place))}
+addEventListener('resize',fit);document.addEventListener('focusin',()=>{if(document.documentElement.clientHeight<fh*.8)fit()});fit();
+/* scrolling the page away from the text closes the phone keyboard first, before any control is touched */
+let ty0=0;document.addEventListener('touchstart',e=>ty0=e.touches[0].clientY,{passive:true});
+document.addEventListener('touchmove',e=>{const a=field();if(a&&a.id!=='live'&&!a.contains(e.target)&&Math.abs(e.touches[0].clientY-ty0)>14)a.blur()},{passive:true});
+$('txt').addEventListener('focus',()=>{if(phone.matches&&(sel>=0||pick>=0||blk)){sel=pick=-1;blk='';later()}});
+const keepNow=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};addEventListener('pagehide',keepNow);document.addEventListener('visibilitychange',()=>{if(document.hidden)keepNow()});
 const ro=new ResizeObserver(later);ro.observe($('hold'));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 if(hot?.ready)hot.ready(d=>{if(d?.S)S=clean(d.S);sync()});else sync();
