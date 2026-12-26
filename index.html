@@ -80,7 +80,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weig
 <textarea id="txt" spellcheck="false" lang="or"></textarea>
 <label class="sw"><input type="checkbox" id="roman"><span>Type in English letters<small>namaskar + space becomes ନମସ୍କାର</small></span></label>
 <div class="row" id="alt" aria-label="Other spellings"></div>
-<div class="row"><button id="copy">Copy text</button><button id="undo" disabled>Undo</button><button id="clear">Clear</button></div>
+<div class="row"><button id="apart" aria-label="Keep letters apart, do not join">Don’t join <span lang="or">ତ୍‌ସ</span></button><button id="copy">Copy text</button><button id="undo" disabled>Undo</button><button id="clear">Clear</button></div>
 <label class="sl"><span>Letter size</span><input type="range" id="fs" min="0.3" max="1.6" step="0.02"></label>
 <details id="kbd"><summary>Odia keyboard</summary><div id="keys"></div></details>
 <div id="shelf" hidden><style>#list{display:grid;gap:8px;margin-top:10px}#list>div{display:flex;gap:8px}#list button:first-child{flex:1;text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#ask{border:2px solid var(--red);border-radius:12px;padding:12px;margin-top:10px;display:grid;gap:10px}</style>
@@ -257,7 +257,7 @@ function layout(){
     const items=t.flatMap(p=>p.l.filter(l=>l.ch).map(l=>({t:l.ch,no:p.no}))),toc=[],per=Math.max(4,Math.floor((h-px*4)/(px*2)));
     if(S.bk.toc)for(let i=0;i<items.length;i+=per)toc.push({kind:'toc',l:[],h:0,items:items.slice(i,i+per)});
     const one=k=>({kind:k,l:[],h:0});pages=[...(S.bk.cover?[one('cover')]:[]),...(S.bk.imp&&S.bk.by.trim()?[one('imp')]:[]),...(S.bk.ded.trim()?[one('ded')]:[]),...toc,...t,...(S.bk.back.trim()?[one('back')]:[])]}
-  else{let lo=W*.034,hi=W*.19;const T=S.text.replace(/\s+$/,'').split('\n'),raw=T.filter(Boolean).length,ok=p=>{const r=flow(p,w,h);return r.length<2&&(r[0].l.filter(l=>l.s).length<=(raw<3?raw+2:raw)||p<=W*.055)};
+  else{let lo=W*.034,hi=W*.19;const T=S.text.replace(/\s+$/,'').split('\n'),raw=T.filter(Boolean).length,ok=p=>{const r=flow(p,w,h);const cut=r[0].l.some((l,i,a)=>i&&l.r.length&&a[i-1].r.at(-1)?.n===l.r[0].n);return r.length<2&&(!cut&&r[0].l.filter(l=>l.s).length<=(raw<3?raw+2:raw)||p<=W*.055)};
     if(ok(lo))for(let i=0;i<11;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}
     px=lo*S.fs;pages=flow(px,w,h);pages.forEach(p=>p.kind='text')}
   L.px=px;page=Math.max(0,Math.min(page,pages.length-1));return L}
@@ -416,6 +416,14 @@ function setText(v){if(Date.now()-lastPush>700||Math.abs(v.length-S.text.length)
 function put(s,a=$('txt').selectionStart,b=$('txt').selectionEnd){const t=$('txt');t.setRangeText(s,a,b,'end');setText(t.value)}
 $('undo').onclick=()=>{let h;const now=JSON.stringify(snap());while(hist.length&&JSON.stringify(h=hist.pop())===now)h=null;if(h){endLive();Object.assign(S,h);sel=pick=-1;blk='';$('undo').disabled=!hist.length;$('alt').replaceChildren();sync()}};
 $('clear').onclick=()=>{push();S.text='';S.W={};sel=-1;sync();$('txt').focus({preventScroll:true})};
+/* invisible non-joiner: keeps a halanta letter from joining the next one */
+$('apart').onmousedown=e=>e.preventDefault();
+$('apart').onclick=()=>{const t=$('txt'),v=t.value,p=t.selectionStart,a=v.slice(0,p),b=v.slice(p),Z='\u200c',A=a.match(/୍\u200c?[ ]*$/),B=b.match(/^[ ]*/)[0].length;
+  if(A){put('୍'+Z,p-A[0].length,p+B);return}
+  const s=a.search(/\S+$/)<0?p:a.search(/\S+$/),e=p+(b.match(/^\S*/)[0].length),w=v.slice(s,e),J=[...w.matchAll(/୍(?=[କ-ହୟୱ])/g)].map(m=>s+m.index);
+  if(!J.length){say('Put the cursor after a letter with ୍ and press this');return}
+  // the joined letter nearest before the cursor, from its first halanta
+  let i=J.findLast(j=>j<p)??J[0];while(J.includes(i-2))i-=2;put('୍'+Z,i,i+1)};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(S.text);say('Odia text copied')}catch(e){$('txt').select();say('Press Ctrl+C or Cmd+C to copy')}};
 const C={ksha:'କ୍ଷ',ksh:'କ୍ଷ',kh:'ଖ',k:'କ',q:'କ',gh:'ଘ',gy:'ଜ୍ଞ',g:'ଗ',chh:'ଛ',ch:'ଚ',c:'ଚ',jh:'ଝ',j:'ଜ',z:'ଜ',Th:'ଠ',T:'ଟ',Dh:'ଢ',D:'ଡ',N:'ଣ',th:'ଥ',t:'ତ',dh:'ଧ',d:'ଦ',n:'ନ',ph:'ଫ',p:'ପ',f:'ଫ',bh:'ଭ',b:'ବ',v:'ଭ',w:'ୱ',m:'ମ',y:'ୟ',Rh:'ଢ଼',R:'ଡ଼',r:'ର',L:'ଳ',l:'ଲ',Sh:'ଷ',sh:'ଶ',s:'ସ',h:'ହ',x:'କ୍ଷ'};
 const V={aa:['ଆ','ା'],ai:['ଐ','ୈ'],au:['ଔ','ୌ'],ou:['ଔ','ୌ'],ee:['ଈ','ୀ'],ii:['ଈ','ୀ'],oo:['ଊ','ୂ'],uu:['ଊ','ୂ'],A:['ଆ','ା'],I:['ଈ','ୀ'],U:['ଊ','ୂ'],a:['ଅ',''],i:['ଇ','ି'],u:['ଉ','ୁ'],e:['ଏ','େ'],o:['ଓ','ୋ']};
@@ -439,7 +447,9 @@ const DG=s=>s.replace(/\d/g,d=>'୦୧୨୩୪୫୬୭୮୯'[d]);
 $('txt').oninput=e=>{const t=$('txt');
   if(S.roman&&e.data!==null&&e.inputType!=='deleteContentBackward'||S.roman&&e.inputType==='insertLineBreak'){const p=t.selectionStart,m=t.value.slice(0,p).match(/([A-Za-z]+)([\s.,!?;:।])$/);
     if(m){const o=odia(m[1]),a=p-m[0].length,d=m[2]==='.'?' ।':m[2];t.setRangeText(o+d,a,p,'end');alts(m[1],a,o)}}
-  setText(t.value)};
+  setText(t.value);follow()};
+function follow(){if(S.size!=='book')return;const n=$('txt').value.slice(0,$('txt').selectionStart).split('\n').length-1;layout();const i=pages.findLastIndex(p=>p.l.some(l=>l.li===n));if(i>=0&&i!==page){page=i;later()}}
+$('txt').addEventListener('click',follow);
 $('txt').addEventListener('paste',e=>{if(!S.roman)return;const s=e.clipboardData?.getData('text/plain');if(s&&/[A-Za-z]/.test(s)){e.preventDefault();put(DG(s.replace(/[A-Za-z]+/g,odia)))}});
 function alts(w,at,cur){$('alt').replaceChildren(...options(w).filter(o=>o!==cur).map(o=>{const b=document.createElement('button');b.textContent=o;b.title='Use this spelling';b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if($('txt').value.slice(at,at+cur.length)===cur){put(o,at,at+cur.length);cur=o}$('txt').focus({preventScroll:true})};return b}))}
 $('roman').onchange=e=>{S.roman=e.target.checked;$('alt').replaceChildren();sync();$('txt').focus({preventScroll:true})};
