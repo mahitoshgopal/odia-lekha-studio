@@ -444,10 +444,16 @@ function options(w){const l=low(w),long=l.replace(/a(?![aiu])/g,(m,i)=>l[i-1]===
   for(const[x,y]of[['ତ','ଟ'],['ଦ','ଡ'],['ନ','ଣ'],['ସ','ଶ'],['ଲ','ଳ'],['ସ','ଷ']])o.push(...b.slice(0,2).filter(s=>s.includes(x)).map(s=>{const i=s.lastIndexOf(x);return s.slice(0,i)+y+s.slice(i+1)}));
   return[...new Set(o)].slice(0,9)}
 const DG=s=>s.replace(/\d/g,d=>'୦୧୨୩୪୫୬୭୮୯'[d]);
+let half=-1; // where an unfinished English-letter word ends
 $('txt').oninput=e=>{const t=$('txt');
-  if(S.roman&&e.data!==null&&e.inputType!=='deleteContentBackward'||S.roman&&e.inputType==='insertLineBreak'){const p=t.selectionStart,m=t.value.slice(0,p).match(/([A-Za-z]+)([\s.,!?;:।])$/);
+  if(S.roman&&e.data!==null&&e.inputType!=='deleteContentBackward'||S.roman&&e.inputType==='insertLineBreak'){const p=t.selectionStart,m=t.value.slice(0,p).match(/([A-Za-z]+)([\s.,!?;:।)\]\"”…-])$/);
     if(m){const o=odia(m[1]),a=p-m[0].length,d=m[2]==='.'?' ।':m[2];t.setRangeText(o+d,a,p,'end');alts(m[1],a,o)}}
-  setText(t.value);follow()};
+  half=S.roman&&/[A-Za-z]$/.test(t.value.slice(0,t.selectionStart))?t.selectionStart:-1;setText(t.value);follow()};
+/* the last word has no space after it, so finish it when the writer leaves the box or presses a button */
+function finish(t=$('txt')){const p=half;half=-1;if(!S.roman||p<0)return false;const m=t.value.slice(0,p).match(/[A-Za-z]+$/);if(!m||/[A-Za-z]/.test(t.value[p]||''))return false;t.setRangeText(odia(m[0]),p-m[0].length,p,'end');return true}
+const finishText=()=>{if(!live&&finish())setText($('txt').value)};
+$('txt').addEventListener('blur',()=>{if(document.activeElement!==$('txt'))finishText()});
+document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.closest('#alt,#keys')&&b.id!=='undo'&&b.id!=='fresh')finishText()},true);
 function follow(){if(S.size!=='book')return;const n=$('txt').value.slice(0,$('txt').selectionStart).split('\n').length-1;layout();const i=pages.findLastIndex(p=>p.l.some(l=>l.li===n));if(i>=0&&i!==page){page=i;later()}}
 $('txt').addEventListener('click',follow);
 $('txt').addEventListener('paste',e=>{if(!S.roman)return;const s=e.clipboardData?.getData('text/plain');if(s&&/[A-Za-z]/.test(s)){e.preventDefault();put(DG(s.replace(/[A-Za-z]+/g,odia)))}});
@@ -491,14 +497,14 @@ $('cv').onpointerup=$('cv').onpointercancel=e=>{const d=drag;drag=null;$('cv').c
     if(d.a>=0){pick=pick===d.a?-1:d.a;sel=-1;blk=''}else if(d.b){pick=sel=-1;if(blk===d.b.key){edit();return}blk=d.b.key}else if(d.w){pick=-1;blk='';if(sel===d.w.n){edit();return}sel=d.w.n}else{sel=pick=-1;blk=''}}sync()};
 /* typing directly on the picture */
 function place(){if(!live)return;const T=$('live'),{y,px,rows}=live,hold=$('hold').getBoundingClientRect(),r=$('cv').getBoundingClientRect(),k=r.width/dims()[0],wd=Math.min(hold.width,Math.max(260,r.width*.96));T.style.width=wd+'px';T.style.left=(hold.width-wd)/2+'px';T.style.top=Math.max(0,Math.min(hold.height-px*1.75*rows-12,r.top-hold.top+y*k-px*.9*rows))+'px'}
-function edit(){endLive();push();const T=$('live');let f,y,get,set,multi=false;
+function edit(){finishText();endLive();push();const T=$('live');let f,y,get,set,multi=false;
   if(blk==='imp'){say('This page is filled from your book title and writer name');return}if(blk){const b=blks.find(q=>q.key===blk),id={title:'title',sub:'sub',by:'by',ded:'ded',back:'back',toc:'tocT'}[blk];if(!b)return;f=b.f;y=b.y+b.h/2;multi=blk==='ded'||blk==='back';
     get=()=>blk==='sig'?S.sig:blk==='title'&&!S.bk.title.trim()?S.text.trim().split('\n')[0].replace(HEAD,''):S.bk[id];const key=blk;set=v=>{if(key==='sig')S.sig=v;else S.bk={...S.bk,[id]:v}}}
   else{const b=boxes.find(q=>q.n===sel);if(!b)return;const i=b.li,head=(S.text.split('\n')[i].match(HEAD)||[''])[0];f=b.f;y=b.b-b.p*.3;get=()=>S.text.split('\n')[i].slice(head.length);set=v=>{const a=S.text.split('\n');a[i]=head+v.replace(/\n/g,' ');const t=a.join('\n');S.W=remap(S.text,t);S.text=t}}
   const px=Math.max(20,Math.min(30,30));T.value=get();T.style.font=css(f,px*f.scale);T.style.lineHeight=1.75;const rows=multi||T.value.length>34?3:1;T.rows=rows;live={set,multi,old:snap(),y,px,rows};place();T.hidden=false;T.focus({preventScroll:true});T.setSelectionRange(T.value.length,T.value.length)}
-function endLive(){if(!live)return;live=null;$('live').hidden=true}
-$('live').oninput=()=>{if(live){const t=$('live');if(S.roman){const p=t.selectionStart,m=t.value.slice(0,p).match(/([A-Za-z]+)([\s.,!?;:])$/);if(m)t.setRangeText(odia(m[1])+(m[2]==='.'?' ।':m[2]),p-m[0].length,p,'end')}live.set(t.value);sync()}};
-$('live').onkeydown=e=>{if(e.key==='Enter'&&!(live?.multi&&!e.ctrlKey)&&!e.isComposing){e.preventDefault();endLive();sync()}else if(e.key==='Escape'){Object.assign(S,live?.old);endLive();sync()}};
+function endLive(){if(!live)return;if(finish($('live')))live.set($('live').value);live=null;$('live').hidden=true}
+$('live').oninput=()=>{if(live){const t=$('live');if(S.roman){const p=t.selectionStart,m=t.value.slice(0,p).match(/([A-Za-z]+)([\s.,!?;:।)\]\"”…-])$/);half=!m&&/[A-Za-z]$/.test(t.value.slice(0,p))?p:-1;if(m)t.setRangeText(odia(m[1])+(m[2]==='.'?' ।':m[2]),p-m[0].length,p,'end')}live.set(t.value);sync()}};
+$('live').onkeydown=e=>{if(e.key==='Enter'&&!(live?.multi&&!e.ctrlKey)&&!e.isComposing){e.preventDefault();endLive();sync()}else if(e.key==='Escape'){half=-1;Object.assign(S,live?.old);endLive();sync()}};
 $('live').onblur=()=>{if(live){endLive();sync()}};$('we').onclick=edit;
 $('mid').onclick=()=>{push();S.tx=S.ty=0;sync()};
 /* decorations */
