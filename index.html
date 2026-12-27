@@ -9,7 +9,7 @@
 <meta property="og:image" content="https://mahitoshgopal.github.io/odia-lekha-studio/screenshots/cover.png">
 <meta property="og:image:alt" content="The Odia poem Labanyabati by Mahitosh Gopal inside Odia Lekha Studio">
 <meta name="twitter:image" content="https://mahitoshgopal.github.io/odia-lekha-studio/screenshots/cover.png">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="icon.png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><meta name="theme-color" content="#f6b80f">
 <meta name="twitter:card" content="summary_large_image">
 <title>Odia lekha studio</title>
 <meta name="author" content="Mahitosh Gopal">
@@ -158,7 +158,10 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
 <label class="sw"><input type="checkbox" id="cred"><span>Credit line<small>Made with Odia Lekha Studio by Mahitosh Gopal</small></span></label>
 <label class="sl"><span>Your name</span><input type="text" id="sig" placeholder="@name, shown at the bottom" autocomplete="off"></label>
 </section>
-<p class="by" id="getapp"><a href="https://mahitoshgopal.github.io/odia-lekha-studio/Odia-Lekha.apk" style="color:var(--red)">Get the Android app</a></p>
+<div id="getapp"><p class="by" id="insrow" hidden><button class="go" id="install">Install on this device</button></p>
+<p class="by" id="insios" hidden>iPhone or iPad: in Safari press Share, then Add to Home Screen</p>
+<p class="by"><a href="https://mahitoshgopal.github.io/odia-lekha-studio/Odia-Lekha.apk" style="color:var(--red)">Get the Android app</a></p>
+</div><!--getapp-->
 <p class="by slim">Made with <span role="img" aria-label="love">♥</span> by Mahitosh Gopal</p>
 </div>
 </main>
@@ -661,6 +664,17 @@ const keepNow=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};a
 const ro=new ResizeObserver(later);ro.observe($('hold'));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
 if(hot?.ready)hot.ready(d=>{if(d?.S)S=clean(d.S);sync()});else sync();
+}
+</script>
+<script id="pwa">
+/* install the website as an app: Edge and Chrome offer a button, iPhone uses the Share menu */
+if(location.protocol==='https:'||location.hostname==='localhost'){
+  const $=i=>document.getElementById(i),alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone;let ask=null;
+  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('insrow').hidden=false});
+  addEventListener('appinstalled',()=>{ask=null;$('insrow').hidden=true});
+  $('install').onclick=async()=>{if(!ask)return;const a=ask;ask=null;$('insrow').hidden=true;a.prompt();const r=await a.userChoice;if(r.outcome!=='accepted')$('getapp').title='To install later, reload this page'};
+  if(alone)$('getapp').hidden=true;else if(/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)$('insios').hidden=false;
 }
 </script>
 </body></html>

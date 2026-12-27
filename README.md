@@ -7,6 +7,8 @@ A free studio for stylish Odia (ଓଡ଼ିଆ) writing: posts, reels and whole
 ## Use it
 
 - **Online:** [mahitoshgopal.github.io/odia-lekha-studio](https://mahitoshgopal.github.io/odia-lekha-studio/)
+- **Windows, Mac or Chromebook app:** open the website in Edge or Chrome and press **Install on this device** at the end of the page. It then works offline
+- **iPhone or iPad:** open the website in Safari, press Share, then **Add to Home Screen**
 - **Android app:** download [`Odia-Lekha.apk`](https://mahitoshgopal.github.io/odia-lekha-studio/Odia-Lekha.apk) (Android 7 or newer). It works offline and asks for no permissions, not even internet. Its source is in `android/`
 - **Offline on a computer:** download `Odia-Lekha-Studio-offline.html` and double-click it. It is one file and needs no internet and no installation.
 
